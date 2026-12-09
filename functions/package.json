@@ -1,0 +1,35 @@
+{
+  "name": "lou-bites-functions",
+  "version": "1.0.0",
+  "description": "LOUBites Cloud Functions for transactional emails and bakery operations",
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "serve": "npm run build && firebase emulators:start --only hosting,functions",
+    "emulate": "npm run build && firebase emulators:start --only hosting,functions",
+    "emulate:full": "npm run build && firebase emulators:start",
+    "stripe:listen": "STRIPE_API_KEY=$(grep '^STRIPE_SECRET_KEY=' .secret.local | cut -d= -f2-) stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed --forward-to http://127.0.0.1:5050/api/stripe-webhook",
+    "shell": "npm run build && firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "deploy:staging": "npm run build && firebase deploy --only functions:createCheckoutSessionStaging,functions:getCheckoutSessionStaging,functions:stripeWebhookStaging --project lou-bites",
+    "deploy:prod": "npm run build && firebase deploy --only functions:createCheckoutSession,functions:getCheckoutSession,functions:stripeWebhook,functions:processMailQueue --project lou-bites",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "node": "22"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^6.3.0",
+    "nodemailer": "^6.9.16",
+    "stripe": "^23.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^6.4.17",
+    "typescript": "^5.7.0"
+  },
+  "private": true
+}

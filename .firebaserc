@@ -1,0 +1,13 @@
+{
+  "projects": {
+    "default": "lou-bites"
+  },
+  "targets": {},
+  "etags": {
+    "lou-bites": {
+      "extensionInstances": {
+        "firestore-send-email": "b952e449eb4f954770a25ba4115947976c75bd4ca2b4df222445ae4734c1d5f8"
+      }
+    }
+  }
+}

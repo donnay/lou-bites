@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agenticresourcediscovery.org/schema/v1/ard.json",
+  "version": "1.0",
+  "site": {
+    "name": "LOUBites",
+    "description": "Artisanal Canadian bakeshop crafting giant 5-ounce small-batch gourmet cookies, brownies, and loaves with Canadian sourced staples.",
+    "url": "https://loubites.ca",
+    "documentation": "https://loubites.ca/llms.txt"
+  },
+  "resources": [
+    {
+      "id": "homepage-en",
+      "name": "LOUBites English Storefront & Signature Collection",
+      "url": "https://loubites.ca/",
+      "type": "webpage",
+      "description": "Artisanal bakeshop overview, signature flavors, ingredients, craftsmanship, and VIP waitlist."
+    },
+    {
+      "id": "homepage-es",
+      "name": "LOUBites Edición en Español",
+      "url": "https://loubites.ca/es/",
+      "type": "webpage",
+      "description": "Menú artesanal de galletas gourmet, ingredientes, artesanía y reserva VIP en español."
+    },
+    {
+      "id": "blog-en",
+      "name": "LOUBites Pickup Instructions & Bakery Blog",
+      "url": "https://loubites.ca/blog/",
+      "type": "webpage",
+      "description": "Official pickup schedule (Tuesday noon cutoff for Saturday pickup at 1150 Burnaby Street, Vancouver BC) and bakery notes."
+    },
+    {
+      "id": "blog-es",
+      "name": "Blog de LOUBites e Instrucciones de Recolección",
+      "url": "https://loubites.ca/es/blog/",
+      "type": "webpage",
+      "description": "Instrucciones de recolección semanales en Vancouver BC (1150 Burnaby Street) y notas de repostería en español."
+    },
+    {
+      "id": "llms-txt",
+      "name": "LOUBites LLM Context & Menu Specification",
+      "url": "https://loubites.ca/llms.txt",
+      "type": "document",
+      "mimeType": "text/markdown",
+      "description": "Structured Markdown overview for AI agents, crawlers, and LLM reasoning engines."
+    }
+  ]
+}
+
