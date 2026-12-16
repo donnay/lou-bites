@@ -100,9 +100,9 @@
   <body>
     <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
-    <!-- BANNER TEMPORAL DE VACACIONES NAVIDEÑAS (Expira después del 10 de enero de 2027) -->
-    <div class="holiday-closure-banner" role="note" data-holiday-until="2027-01-11">
-      <span aria-hidden="true">🎄</span> <strong>AVISO IMPORTANTE:</strong> Estaremos cerrados por vacaciones navideñas del 20 de diciembre de 2026 al 10 de enero de 2027. ¡Gracias!
+    <!-- BANNER TEMPORAL DE DESCANSO NAVIDEÑO (Expira el 12 de enero de 2027 al mediodía PT) -->
+    <div class="holiday-closure-banner" role="note" data-holiday-until="2027-01-12T12:00:00-08:00">
+      <span aria-hidden="true">🎄</span> <strong>Descanso de Fiestas:</strong> ¡Nos tomamos un merecido descanso durante las fiestas! Los pedidos realizados desde ahora hasta el martes 12 de enero (mediodía) se hornearán frescos y estarán listos para recoger el sábado 16 de enero de 2027. ¡Feliz Año Nuevo!
     </div>
 
     <div class="announcement-bar" role="region" aria-label="Aviso de recolección">
@@ -314,7 +314,7 @@
               <p class="cart-tax-note"><strong>Instrucciones de Recolección:</strong> Si el pedido se realiza antes del mediodía del martes, se horneará fresco y estará listo para recoger el sábado. Los pedidos recibidos después de esa hora estarán listos para el sábado siguiente. Los pedidos se pueden recoger en LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2. Recibirás un correo electrónico para coordinar un horario conveniente.</p>
             </details>
             <p class="cart-status-msg" id="cart-status-msg" role="status" aria-live="polite"></p>
-            <div class="checkout-holiday-banner" role="note" data-holiday-until="2027-01-11"><span aria-hidden="true">🎄</span> <span><strong>Cierre Navideño:</strong> Cerrados del 20 dic 2026 al 10 ene 2027.</span></div>
+            <div class="checkout-holiday-banner" role="note" data-holiday-until="2027-01-12T12:00:00-08:00"><span aria-hidden="true">🎄</span> <span><strong>Descanso de Fiestas:</strong> Pedidos hasta el mar 12 ene (mediodía) estarán listos el sáb 16 ene 2027. ¡Feliz Año Nuevo!</span></div>
             <button type="button" class="btn-primary form-submit" id="cart-checkout-btn" disabled>
               Pagar para Recoger
             </button>
@@ -330,7 +330,7 @@
         <button type="button" class="dialog-close" id="close-checkout-btn" aria-label="Cerrar pago">×</button>
       </div>
       <div class="checkout-notices">
-        <div class="checkout-holiday-banner" role="note" data-holiday-until="2027-01-11"><span aria-hidden="true">🎄</span> <span><strong>Cierre Navideño:</strong> Cerrados del 20 dic 2026 al 10 ene 2027.</span></div>
+        <div class="checkout-holiday-banner" role="note" data-holiday-until="2027-01-12T12:00:00-08:00"><span aria-hidden="true">🎄</span> <span><strong>Descanso de Fiestas:</strong> Pedidos hasta el mar 12 ene (mediodía) estarán listos el sáb 16 ene 2027. ¡Feliz Año Nuevo!</span></div>
         <details class="checkout-pickup-details">
           <summary>Info de recolección (cierre mar 12 p.m. • sáb)</summary>
           <p class="cart-tax-note"><strong>Instrucciones de Recolección:</strong> Si el pedido se realiza antes del mediodía del martes, se horneará fresco y estará listo para recoger el sábado. Los pedidos recibidos después de esa hora estarán listos para el sábado siguiente. Los pedidos se pueden recoger en LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2. Recibirás un correo electrónico para coordinar un horario conveniente.</p>
@@ -453,8 +453,8 @@
           }, { passive: true });
         }
 
-        // Auto-hide temporary holiday closure banners after Jan 10, 2027 (end of day PT)
-        if (Date.now() >= Date.parse("2027-01-11T08:00:00Z")) {
+        // Auto-hide temporary holiday break banners after Jan 12, 2027 at noon PT
+        if (Date.now() >= Date.parse("2027-01-12T20:00:00Z")) {
           document.querySelectorAll("[data-holiday-until]").forEach((el) => { el.hidden = true; });
         }
       })();
