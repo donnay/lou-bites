@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Tasty-monials Carousel, Firebase JSON Store & Hidden Admin CRUD Screen**:
+  - Added 2nd Gen Cloud Function `tastemonialsApi` (`functions/src/tastemonials.ts`, exported in `functions/src/index.ts`, wired via `/api/tastemonials/**` in `firebase.json`) storing the tasty-monials JSON document in Firestore (`siteContent/tastemonials`) with 5 seeded LOUBites sample reviews (`quote`, optional `quoteEs`, `Firstname L.` attribution, optional `flavor`, `published`, and `order`) and `TASTEMONIALS_ADMIN_PASSCODE` Secret Manager protection (`POST /auth`, `GET /`, `POST /`, `PUT /bulk`, `PUT /:id`, `DELETE /:id`).
+  - Added an accessible looping scroll-snap Tasty-monials carousel (`public/tastemonials.js`, `public/styles.css`) to both English (`public/index.html`) and Spanish (`public/es/index.html`) storefronts, plus a hidden baker admin trigger (5 clicks on `.footer-logo-img` or `Ctrl+Shift+L`) across all storefront and blog pages.
+  - Added a passcode-gated CRUD screen (`public/admin/index.html`, `public/admin/admin.js`, rewritten at `/admin/**` with `X-Robots-Tag: noindex, nofollow`) supporting create, edit, reorder, publish/hide, delete confirmation, and JSON export/import.
 - **Server-Side GA4 `purchase` Conversion & Revenue Tracking**:
   - Updated `public/cart.js` (`/cart.js?v=20261201e`) to read the visitor's GA4 `client_id` and `session_id` (`G-11WRTS57QT`) when creating production Checkout Sessions so server-side conversions preserve traffic-source attribution without blocking checkout startup.
   - Added `functions/src/analytics.ts` (`sendGa4PurchaseEvent`) and wired `stripeWebhook` (`functions/src/stripe.ts`, `GA_MEASUREMENT_PROTOCOL_SECRET`) to send idempotent GA4 Measurement Protocol `purchase` events (`transaction_id`, CAD `value`, `tax`, and line items) on paid production orders (never staging).

@@ -16,6 +16,8 @@ export {
   stripeWebhookStaging,
 } from "./stripe";
 
+export { tastemonialsApi } from "./tastemonials";
+
 // Parameterized configuration
 const smtpUriParam = defineString("SMTP_CONNECTION_URI", {
   description:

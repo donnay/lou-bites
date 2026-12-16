@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Tasty-monials Admin — LOUBites</title>
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=20261216">
+  </head>
+  <body class="admin-body">
+    <header class="site-header admin-header">
+      <div class="header-inner">
+        <a href="/" class="brand-logo" aria-label="LOUBites Home">
+          <picture>
+            <source srcset="/images/logo-brown-trimmed.webp?v=20261201" type="image/webp">
+            <img src="/images/logo-brown-trimmed.png?v=20261201" alt="LOUBites" class="brand-logo-img" width="924" height="393">
+          </picture>
+        </a>
+        <div class="admin-header-actions">
+          <span class="admin-badge">Tasty-monials Admin</span>
+          <a href="/" class="btn-secondary admin-nav-btn">Back to Storefront</a>
+          <button type="button" class="btn-secondary admin-nav-btn" id="admin-signout-btn" hidden>Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="admin-shell">
+      <!-- Passcode Gate -->
+      <section id="admin-auth-card" class="admin-card admin-auth-card" aria-labelledby="admin-auth-heading">
+        <span class="section-eyebrow">PRIVATE BAKERY TOOLS</span>
+        <h1 id="admin-auth-heading">Unlock Tasty-monials CRUD</h1>
+        <p class="admin-muted">
+          Enter your baker admin passcode to create, edit, reorder, publish, or delete customer tasty-monials stored in Firebase.
+        </p>
+        <form id="admin-auth-form" class="admin-auth-form" novalidate>
+          <div class="form-group">
+            <label for="admin-passcode-input">Admin Passcode</label>
+            <input
+              id="admin-passcode-input"
+              class="form-input"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Enter admin passcode"
+            >
+          </div>
+          <div class="admin-form-actions">
+            <button type="submit" class="btn-primary" id="admin-unlock-btn">Unlock Admin</button>
+          </div>
+          <p id="admin-auth-status" class="form-status" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- CRUD Workspace -->
+      <section id="admin-workspace" class="admin-workspace" aria-label="Tasty-monials Management" hidden>
+        <div class="admin-grid">
+          <!-- Editor Card -->
+          <div class="admin-card admin-editor-card">
+            <h2 id="admin-editor-heading">Add New Tasty-monial</h2>
+            <form id="tastemonial-form" class="admin-crud-form" novalidate>
+              <div class="form-group">
+                <div class="admin-label-row">
+                  <label for="tm-quote">Quote (English)</label>
+                  <span id="tm-quote-count" class="admin-char-count">0 / 360</span>
+                </div>
+                <textarea
+                  id="tm-quote"
+                  class="form-input admin-textarea"
+                  rows="3"
+                  minlength="5"
+                  maxlength="360"
+                  required
+                  placeholder="Crisp caramelized edges, molten chocolate in the middle..."
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <div class="admin-label-row">
+                  <label for="tm-quote-es">Quote (Spanish — Optional for /es/)</label>
+                  <span id="tm-quote-es-count" class="admin-char-count">0 / 360</span>
+                </div>
+                <textarea
+                  id="tm-quote-es"
+                  class="form-input admin-textarea"
+                  rows="3"
+                  maxlength="360"
+                  placeholder="Opcional: traducción al español para la página /es/..."
+                ></textarea>
+              </div>
+
+              <div class="admin-author-row">
+                <div class="form-group">
+                  <label for="tm-first-name">First Name</label>
+                  <input
+                    id="tm-first-name"
+                    class="form-input"
+                    type="text"
+                    maxlength="36"
+                    required
+                    placeholder="Sarah"
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="tm-last-initial">Last Initial</label>
+                  <input
+                    id="tm-last-initial"
+                    class="form-input"
+                    type="text"
+                    maxlength="2"
+                    placeholder="M"
+                  >
+                </div>
+              </div>
+              <p class="admin-preview-line">
+                Displayed as: <strong id="tm-author-preview">— Sarah M.</strong>
+              </p>
+
+              <div class="form-group">
+                <label for="tm-flavor">Featured Bake / Flavor (Optional)</label>
+                <select id="tm-flavor" class="form-input">
+                  <option value="">None (General LOUBites)</option>
+                  <option value="Brown Butter Chocolate Chip">Brown Butter Chocolate Chip</option>
+                  <option value="Cookie Monster">Cookie Monster</option>
+                  <option value="M&amp;M's® &amp; Pretzel">M&amp;M's® &amp; Pretzel</option>
+                  <option value="Red Velvet">Red Velvet</option>
+                  <option value="Funfetti® Birthday Cake">Funfetti® Birthday Cake</option>
+                  <option value="S'mores">S'mores</option>
+                  <option value="Browned Butter Chocolate Chip (No Sugar Added)">Browned Butter Chocolate Chip (No Sugar Added)</option>
+                  <option value="Browned Butter Chocolate Chip &amp; Pecan (No Sugar Added)">Browned Butter Chocolate Chip &amp; Pecan (No Sugar Added)</option>
+                  <option value="Double Chocolate">Double Chocolate (No Sugar Added)</option>
+                  <option value="Pistachio Dream">Pistachio Dream (No Sugar Added)</option>
+                  <option value="Roasted Yam Brownies">Roasted Yam Brownies (No Sugar Added)</option>
+                  <option value="Oat &amp; Date Chocolate Loaf">Oat &amp; Date Chocolate Loaf (No Sugar Added)</option>
+                </select>
+              </div>
+
+              <label class="admin-checkbox-row">
+                <input type="checkbox" id="tm-published" checked>
+                <span>Published on live storefront carousel</span>
+              </label>
+
+              <div class="admin-form-actions">
+                <button type="submit" class="btn-primary" id="tm-submit-btn">Add Tasty-monial</button>
+                <button type="button" class="btn-secondary" id="tm-cancel-btn" hidden>Cancel Edit</button>
+              </div>
+              <p id="admin-form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- List Card -->
+          <div class="admin-card admin-list-card">
+            <div class="admin-list-header">
+              <div>
+                <h2>Stored Tasty-monials</h2>
+                <p id="admin-list-summary" class="admin-muted">Loading…</p>
+              </div>
+              <span id="admin-seeded-pill" class="admin-status-pill admin-pill-seeded" hidden>
+                Default Seed (Not Yet Saved to Firestore)
+              </span>
+            </div>
+            <ul id="admin-list" class="admin-list" aria-live="polite"></ul>
+          </div>
+        </div>
+
+        <!-- Collapsible Firebase JSON Inspector & Backup -->
+        <details class="admin-card admin-json-details">
+          <summary>Firebase JSON Inspector, Export &amp; Bulk Replace</summary>
+          <div class="admin-json-body">
+            <div class="admin-json-toolbar">
+              <button type="button" class="btn-secondary admin-sm-btn" id="admin-copy-json-btn">Copy JSON</button>
+              <button type="button" class="btn-secondary admin-sm-btn" id="admin-download-json-btn">Download tasty-monials.json</button>
+              <span id="admin-json-status" class="admin-muted" role="status" aria-live="polite"></span>
+            </div>
+            <pre id="admin-json-pre" class="admin-json-pre"></pre>
+
+            <form id="admin-import-form" class="admin-import-form">
+              <div class="form-group">
+                <label for="admin-import-textarea">Import / Replace JSON (paste an array or <code>{"items": [...]}</code>)</label>
+                <textarea
+                  id="admin-import-textarea"
+                  class="form-input admin-textarea admin-mono"
+                  rows="5"
+                  placeholder='{"items": [{"quote": "...", "author": "Sarah M.", "flavor": "Cookie Monster", "published": true}]}'
+                ></textarea>
+              </div>
+              <div class="admin-form-actions">
+                <button type="submit" class="btn-secondary" id="admin-import-btn">Replace Firestore JSON</button>
+              </div>
+            </form>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <dialog id="admin-delete-dialog" class="tasting-dialog admin-delete-dialog" closedby="any" aria-labelledby="admin-delete-title">
+      <div class="dialog-header">
+        <h2 id="admin-delete-title">Delete Tasty-monial?</h2>
+        <button type="button" class="dialog-close" id="admin-delete-close" aria-label="Cancel delete">×</button>
+      </div>
+      <p id="admin-delete-preview" class="admin-muted"></p>
+      <div class="admin-form-actions" style="margin-block-start: 1.25rem;">
+        <button type="button" class="btn-primary admin-danger-btn" id="admin-delete-confirm">Delete Permanently</button>
+        <button type="button" class="btn-secondary" id="admin-delete-cancel">Cancel</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/admin/admin.js?v=20261216b"></script>
+  </body>
+</html>

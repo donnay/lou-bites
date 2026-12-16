@@ -13,7 +13,7 @@
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
     "deploy:staging": "npm run build && firebase deploy --only functions:createCheckoutSessionStaging,functions:getCheckoutSessionStaging,functions:stripeWebhookStaging --project lou-bites",
-    "deploy:prod": "npm run build && firebase deploy --only functions:createCheckoutSession,functions:getCheckoutSession,functions:stripeWebhook,functions:processMailQueue --project lou-bites",
+    "deploy:prod": "npm run build && firebase deploy --only functions:createCheckoutSession,functions:getCheckoutSession,functions:stripeWebhook,functions:processMailQueue,functions:tastemonialsApi --project lou-bites",
     "logs": "firebase functions:log"
   },
   "engines": {

@@ -217,7 +217,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/styles.css?v=20261202">
+    <link rel="stylesheet" href="/styles.css?v=20261216">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -969,6 +969,37 @@
         </div>
       </section>
 
+      <!-- Tasty-monials Carousel Section -->
+      <section id="tastemonials" class="tastemonials-section" aria-labelledby="tastemonials-heading">
+        <div class="section-header tastemonials-header">
+          <span class="section-eyebrow">WORD FROM THE COOKIE JAR</span>
+          <h2 id="tastemonials-heading">Tasty-monials</h2>
+          <p>Real notes from Vancouver cookie lovers savoring our small-batch bakes.</p>
+        </div>
+
+        <div
+          id="tastemonials-carousel"
+          class="carousel"
+          aria-roledescription="carousel"
+          aria-label="Customer tasty-monials"
+        >
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" data-direction="previous" aria-label="Previous tasty-monial">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button type="button" class="carousel-btn" data-direction="next" aria-label="Next tasty-monial">
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+
+          <div class="carousel-track" tabindex="0" role="group" aria-label="Tasty-monials"></div>
+
+          <p class="sr-only" role="status" aria-live="polite"></p>
+
+          <nav class="carousel-markers" aria-label="Choose a tasty-monial"></nav>
+        </div>
+      </section>
+
       <!-- Meet Chef Luis Section -->
       <section id="chef-luis" class="chef-section" aria-labelledby="chef-heading">
         <div class="chef-grid">
@@ -1610,5 +1641,6 @@
       });
     </script>
     <script type="module" src="/cart.js?v=20261201e"></script>
+    <script type="module" src="/tastemonials.js?v=20261216b"></script>
   </body>
 </html>

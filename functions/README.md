@@ -27,6 +27,7 @@ Configuration is managed via parameterized environment variables:
 | `STRIPE_SECRET_KEY_STAGING` | Stripe sandbox test key (`sk_test_...` / `rk_test_...`) for `*Staging` functions | *(Google Cloud Secret Manager via `defineSecret`; `.secret.local` locally)* |
 | `STRIPE_WEBHOOK_SECRET_STAGING` | Stripe sandbox webhook signing secret (`whsec_...`) for `stripeWebhookStaging` | *(Google Cloud Secret Manager via `defineSecret`; `.secret.local` locally)* |
 | `GA_MEASUREMENT_PROTOCOL_SECRET` | GA4 Measurement Protocol API secret for `G-11WRTS57QT` (`stripeWebhook` `purchase` events) | *(Google Cloud Secret Manager via `defineSecret`)* |
+| `TASTEMONIALS_ADMIN_PASSCODE` | Baker admin passcode for `/admin/` CRUD & `/api/tastemonials` mutations | *(Google Cloud Secret Manager via `defineSecret`; `.secret.local` locally)* |
 
 SMTP parameters are stored in `functions/.env.lou-bites` / `functions/.env.local`, while Stripe keys are stored in Google Cloud Secret Manager (`functions:secrets:set`) for deployed environments and `functions/.secret.local` for the local emulator (all gitignored).
 
@@ -100,6 +101,15 @@ npx -y firebase-tools@latest functions:secrets:prune --project lou-bites
 ```
 
 ## Local Development & Scripts
+
+### Tasty-monials JSON & Admin API (`tastemonialsApi`)
+
+`tastemonialsApi` (`GET/POST/PUT/DELETE /api/tastemonials`) stores the storefront's published/draft tasty-monials JSON document in Firestore at `siteContent/tastemonials`. Set the admin passcode in Secret Manager before deploying:
+
+```bash
+npx -y firebase-tools@latest functions:secrets:set TASTEMONIALS_ADMIN_PASSCODE --project lou-bites
+npm --prefix functions run deploy:prod
+```
 
 ```bash
 # Build TypeScript

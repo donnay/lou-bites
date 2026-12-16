@@ -135,6 +135,41 @@
         ]
       },
       {
+        "source": "/tastemonials.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/admin",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/admin/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
         "source": "/docs/**",
         "headers": [
           {
@@ -191,6 +226,28 @@
           "functionId": "stripeWebhook",
           "region": "us-central1"
         }
+      },
+      {
+        "source": "/api/tastemonials",
+        "function": {
+          "functionId": "tastemonialsApi",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/tastemonials/**",
+        "function": {
+          "functionId": "tastemonialsApi",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/admin",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/admin/**",
+        "destination": "/admin/index.html"
       },
       {
         "source": "/es/blog/**",

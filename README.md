@@ -308,6 +308,15 @@ Publishable keys are safe for frontend code. If you ever roll `pk_live_...`:
    npm --prefix functions run deploy:prod
    ```
 
+### Tasty-monials Carousel & Hidden Admin CRUD (`/admin/`)
+
+Storefront customer quotes ("Tasty-monials") are stored as a Firebase JSON document (`siteContent/tastemonials`) served via `GET /api/tastemonials` and rendered in an accessible carousel on `/` and `/es/`. To enable the passcode-protected CRUD screen (accessible via `/admin/`, pressing `Ctrl+Shift+L`, or clicking the footer logo 5×):
+
+```bash
+npx -y firebase-tools@latest functions:secrets:set TASTEMONIALS_ADMIN_PASSCODE --project lou-bites
+npx -y firebase-tools@latest deploy --only hosting,functions:tastemonialsApi --project lou-bites --non-interactive
+```
+
 ---
 
 ## Releases & Changelog

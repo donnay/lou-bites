@@ -224,7 +224,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/styles.css?v=20261202">
+    <link rel="stylesheet" href="/styles.css?v=20261216">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -976,6 +976,37 @@
         </div>
       </section>
 
+      <!-- Sección: Tasty-monials -->
+      <section id="tastemonials" class="tastemonials-section" aria-labelledby="tastemonials-heading">
+        <div class="section-header tastemonials-header">
+          <span class="section-eyebrow">OPINIONES DE NUESTROS CLIENTES</span>
+          <h2 id="tastemonials-heading">Tasty-monials</h2>
+          <p>Comentarios reales de quienes disfrutan nuestras galletas artesanales en Vancouver.</p>
+        </div>
+
+        <div
+          id="tastemonials-carousel"
+          class="carousel"
+          aria-roledescription="carousel"
+          aria-label="Opiniones de clientes"
+        >
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" data-direction="previous" aria-label="Opinión anterior">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button type="button" class="carousel-btn" data-direction="next" aria-label="Siguiente opinión">
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+
+          <div class="carousel-track" tabindex="0" role="group" aria-label="Opiniones"></div>
+
+          <p class="sr-only" role="status" aria-live="polite"></p>
+
+          <nav class="carousel-markers" aria-label="Elige una opinión"></nav>
+        </div>
+      </section>
+
       <!-- Sección: Conoce al Chef Luis -->
       <section id="chef-luis" class="chef-section" aria-labelledby="chef-heading">
         <div class="chef-grid">
@@ -1622,5 +1653,6 @@
       });
     </script>
     <script type="module" src="/cart.js?v=20261201e"></script>
+    <script type="module" src="/tastemonials.js?v=20261216b"></script>
   </body>
 </html>
