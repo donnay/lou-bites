@@ -458,11 +458,11 @@ function createCheckoutSessionHandler(config: EnvStripeConfig) {
           ...(gaSessionId ? { ga_session_id: gaSessionId } : {}),
         };
 
-        const holidayActive = Date.now() < Date.parse("2027-01-12T20:00:00Z");
+        const holidayActive = Date.now() < Date.parse("2027-01-19T20:00:00Z");
         const holidayNoticeEn =
-          "We are taking a well-earned break over the holidays! Orders placed between now and Tuesday, January 12th (noon) will be baked fresh and ready for pickup on Saturday, January 16, 2027. Happy New Year! Pickup at LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2 — you will receive an email to arrange a convenient time.";
+          "We are taking a well-earned break over the holidays! Orders placed between now and Tuesday, January 19th (noon) will be baked fresh and ready for pickup on Saturday, January 23, 2027. Happy New Year! Pickup at LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2 — you will receive an email to arrange a convenient time.";
         const holidayNoticeEs =
-          "¡Nos tomamos un merecido descanso durante las fiestas! Los pedidos realizados desde ahora hasta el martes 12 de enero (mediodía) se hornearán frescos y estarán listos para recoger el sábado 16 de enero de 2027. ¡Feliz Año Nuevo! Recolección en LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2 — recibirás un correo para coordinar un horario.";
+          "¡Nos tomamos un merecido descanso durante las fiestas! Los pedidos realizados desde ahora hasta el martes 19 de enero (mediodía) se hornearán frescos y estarán listos para recoger el sábado 23 de enero de 2027. ¡Feliz Año Nuevo! Recolección en LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2 — recibirás un correo para coordinar un horario.";
 
         const customSubmitMessage =
           locale === "es"

@@ -100,9 +100,9 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- TEMPORARY HOLIDAY BREAK BANNER (Auto-expires Jan 12, 2027 at noon PT) -->
-    <div class="holiday-closure-banner" role="note" data-holiday-until="2027-01-12T12:00:00-08:00">
-      <span aria-hidden="true">🎄</span> <strong>Holiday Break:</strong> We are taking a well-earned break over the holidays! Orders placed between now and Tuesday, January 12th (noon) will be baked fresh and ready for pickup on Saturday, January 16, 2027. Happy New Year!
+    <!-- TEMPORARY HOLIDAY BREAK BANNER (Auto-expires Jan 19, 2027 at noon PT) -->
+    <div class="holiday-closure-banner" role="note" data-holiday-until="2027-01-19T12:00:00-08:00">
+      <span aria-hidden="true">🎄</span> <strong>Holiday Break:</strong> We are taking a well-earned break over the holidays! Orders placed between now and Tuesday, January 19th (noon) will be baked fresh and ready for pickup on Saturday, January 23, 2027. Happy New Year!
     </div>
 
     <div class="announcement-bar" role="region" aria-label="Pickup instructions notice">
@@ -314,7 +314,7 @@
               <p class="cart-tax-note"><strong>Pickup Instructions:</strong> If order is made before noon on Tuesday, then the order will be freshly baked and ready for pickup the Saturday. Orders received after this will be ready for the Saturday following. Orders can be picked up at LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2. You will receive an email to arrange a convenient time.</p>
             </details>
             <p class="cart-status-msg" id="cart-status-msg" role="status" aria-live="polite"></p>
-            <div class="checkout-holiday-banner" role="note" data-holiday-until="2027-01-12T12:00:00-08:00"><span aria-hidden="true">🎄</span> <span><strong>Holiday Break:</strong> Orders placed by Tue, Jan 12 (noon) will be ready for pickup Sat, Jan 16, 2027. Happy New Year!</span></div>
+            <div class="checkout-holiday-banner" role="note" data-holiday-until="2027-01-19T12:00:00-08:00"><span aria-hidden="true">🎄</span> <span><strong>Holiday Break:</strong> Orders placed by Tue, Jan 19 (noon) will be ready for pickup Sat, Jan 23, 2027. Happy New Year!</span></div>
             <button type="button" class="btn-primary form-submit" id="cart-checkout-btn" disabled>
               Check out for Pickup
             </button>
@@ -330,7 +330,7 @@
         <button type="button" class="dialog-close" id="close-checkout-btn" aria-label="Close checkout">×</button>
       </div>
       <div class="checkout-notices">
-        <div class="checkout-holiday-banner" role="note" data-holiday-until="2027-01-12T12:00:00-08:00"><span aria-hidden="true">🎄</span> <span><strong>Holiday Break:</strong> Orders placed by Tue, Jan 12 (noon) will be ready for pickup Sat, Jan 16, 2027. Happy New Year!</span></div>
+        <div class="checkout-holiday-banner" role="note" data-holiday-until="2027-01-19T12:00:00-08:00"><span aria-hidden="true">🎄</span> <span><strong>Holiday Break:</strong> Orders placed by Tue, Jan 19 (noon) will be ready for pickup Sat, Jan 23, 2027. Happy New Year!</span></div>
         <details class="checkout-pickup-details">
           <summary>Pickup info (Tue noon cutoff • Sat pickup)</summary>
           <p class="cart-tax-note"><strong>Pickup Instructions:</strong> If order is made before noon on Tuesday, then the order will be freshly baked and ready for pickup the Saturday. Orders received after this will be ready for the Saturday following. Orders can be picked up at LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2. You will receive an email to arrange a convenient time.</p>
@@ -453,8 +453,8 @@
           }, { passive: true });
         }
 
-        // Auto-hide temporary holiday break banners after Jan 12, 2027 at noon PT
-        if (Date.now() >= Date.parse("2027-01-12T20:00:00Z")) {
+        // Auto-hide temporary holiday break banners after Jan 19, 2027 at noon PT
+        if (Date.now() >= Date.parse("2027-01-19T20:00:00Z")) {
           document.querySelectorAll("[data-holiday-until]").forEach((el) => { el.hidden = true; });
         }
       })();
