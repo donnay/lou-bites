@@ -170,7 +170,8 @@ const STRINGS = isSpanish ? {
   orderPendingBody: 'Tu pago está siendo procesado. Te enviaremos un correo de confirmación muy pronto.',
   orderPaidBody: (name) =>
     `¡Gracias${name ? `, ${name}` : ''}! Hemos recibido tu pedido para recoger en LOUBites.`,
-  orderBlogNoteHtml: '<strong>Instrucciones de Recolección:</strong> Si el pedido se realiza antes del mediodía del martes, se horneará fresco y estará listo para recoger el sábado. Los pedidos recibidos después de esa hora estarán listos para el sábado siguiente. Los pedidos se pueden recoger en LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2. Recibirás un correo electrónico para coordinar un horario conveniente.',
+  orderBlogNoteLabel: 'Instrucciones de Recolección:',
+  orderBlogNoteBody: 'Si el pedido se realiza antes del mediodía del martes, se horneará fresco y estará listo para recoger el sábado. Los pedidos recibidos después de esa hora estarán listos para el sábado siguiente. Los pedidos se pueden recoger en LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2. Recibirás un correo electrónico para coordinar un horario conveniente.',
   orderLabelId: 'Referencia',
   orderLabelCookies: 'Galletas',
   orderLabelPickup: 'Recolección',
@@ -215,7 +216,8 @@ const STRINGS = isSpanish ? {
   orderPendingBody: 'Your payment is being processed. We will send your pickup confirmation email shortly.',
   orderPaidBody: (name) =>
     `Thank you${name ? `, ${name}` : ''}! Your order is confirmed for Saturday pickup at LOUBites.`,
-  orderBlogNoteHtml: '<strong>Pickup Instructions:</strong> If order is made before noon on Tuesday, then the order will be freshly baked and ready for pickup the Saturday. Orders received after this will be ready for the Saturday following. Orders can be picked up at LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2. You will receive an email to arrange a convenient time.',
+  orderBlogNoteLabel: 'Pickup Instructions:',
+  orderBlogNoteBody: 'If order is made before noon on Tuesday, then the order will be freshly baked and ready for pickup the Saturday. Orders received after this will be ready for the Saturday following. Orders can be picked up at LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2. You will receive an email to arrange a convenient time.',
   orderLabelId: 'Order Ref',
   orderLabelCookies: 'Cookies',
   orderLabelPickup: 'Pickup Location',
@@ -465,23 +467,35 @@ function installLightDismissFallback(dialog) {
 
     if (cartBoxBanner) {
       if (totals.totalCookies === 0) {
-        cartBoxBanner.innerHTML = `<p class="cart-box-hint">${STRINGS.emptyBody}</p>`;
-      } else if (totals.remainderToNextBox > 0) {
-        const filled = BOX_SIZE - totals.remainderToNextBox;
-        const pct = Math.round((filled / BOX_SIZE) * 100);
-        cartBoxBanner.innerHTML = `
-          <p class="cart-box-hint">${STRINGS.boxProgressNeed(totals.remainderToNextBox, totals.progressIsBrownie)}</p>
-          <div class="cart-progress-track" aria-hidden="true">
-            <div class="cart-progress-fill" style="width: ${pct}%"></div>
-          </div>
-        `;
+        const hint = document.createElement('p');
+        hint.className = 'cart-box-hint';
+        hint.textContent = STRINGS.emptyBody;
+        cartBoxBanner.replaceChildren(hint);
       } else {
-        cartBoxBanner.innerHTML = `
-          <p class="cart-box-hint cart-box-complete">${STRINGS.boxSummaryBoxes(totals)}</p>
-          <div class="cart-progress-track" aria-hidden="true">
-            <div class="cart-progress-fill" style="width: 100%"></div>
-          </div>
-        `;
+        const hint = document.createElement('p');
+        hint.className =
+          totals.remainderToNextBox > 0 ?
+          'cart-box-hint' :
+          'cart-box-hint cart-box-complete';
+        hint.textContent =
+          totals.remainderToNextBox > 0 ?
+          STRINGS.boxProgressNeed(totals.remainderToNextBox, totals.progressIsBrownie) :
+          STRINGS.boxSummaryBoxes(totals);
+
+        const track = document.createElement('div');
+        track.className = 'cart-progress-track';
+        track.setAttribute('aria-hidden', 'true');
+
+        const fill = document.createElement('div');
+        fill.className = 'cart-progress-fill';
+        const pct =
+          totals.remainderToNextBox > 0 ?
+          Math.round(((BOX_SIZE - totals.remainderToNextBox) / BOX_SIZE) * 100) :
+          100;
+        fill.style.width = `${pct}%`;
+
+        track.appendChild(fill);
+        cartBoxBanner.replaceChildren(hint, track);
       }
     }
 
@@ -492,11 +506,13 @@ function installLightDismissFallback(dialog) {
     if (cartItems.length === 0) {
       const focusWasInList =
         cartDrawer.open && cartItemsList.contains(document.activeElement);
-      cartItemsList.innerHTML = `
-        <li class="cart-empty-state">
-          <p class="cart-empty-title">${STRINGS.emptyTitle}</p>
-        </li>
-      `;
+      const emptyLi = document.createElement('li');
+      emptyLi.className = 'cart-empty-state';
+      const emptyTitle = document.createElement('p');
+      emptyTitle.className = 'cart-empty-title';
+      emptyTitle.textContent = STRINGS.emptyTitle;
+      emptyLi.appendChild(emptyTitle);
+      cartItemsList.replaceChildren(emptyLi);
       if (focusWasInList && closeCartBtn) {
         closeCartBtn.focus({
           preventScroll: true
@@ -540,23 +556,66 @@ function installLightDismissFallback(dialog) {
       const li = document.createElement('li');
       li.className = 'cart-item-row';
       li.dataset.slug = item.slug;
-      li.innerHTML = `
-        <picture class="cart-item-thumb">
-          <source srcset="${info.image}" type="image/webp">
-          <img src="${info.fallbackImage}" alt="" width="72" height="72" loading="lazy">
-        </picture>
-        <div class="cart-item-details">
-          <div class="cart-item-name"></div>
-          <div class="cart-item-meta">${STRINGS.itemPriceMeta(info)}</div>
-          <div class="cart-item-controls">
-            <button type="button" class="qty-btn" data-action="dec" data-slug="${item.slug}" aria-label="${STRINGS.decreaseQty(name)}">−</button>
-            <span class="qty-value" aria-live="polite">${item.quantity}</span>
-            <button type="button" class="qty-btn" data-action="inc" data-slug="${item.slug}" aria-label="${STRINGS.increaseQty(name)}">+</button>
-            <button type="button" class="remove-item-btn" data-action="remove" data-slug="${item.slug}" aria-label="${STRINGS.removeItem(name)}">${STRINGS.removeText}</button>
-          </div>
-        </div>
-      `;
-      li.querySelector('.cart-item-name').textContent = name;
+
+      const picture = document.createElement('picture');
+      picture.className = 'cart-item-thumb';
+      const source = document.createElement('source');
+      source.srcset = info.image;
+      source.type = 'image/webp';
+      const img = document.createElement('img');
+      img.src = info.fallbackImage;
+      img.alt = '';
+      img.width = 72;
+      img.height = 72;
+      img.loading = 'lazy';
+      picture.append(source, img);
+
+      const details = document.createElement('div');
+      details.className = 'cart-item-details';
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'cart-item-name';
+      nameEl.textContent = name;
+
+      const metaEl = document.createElement('div');
+      metaEl.className = 'cart-item-meta';
+      metaEl.textContent = STRINGS.itemPriceMeta(info);
+
+      const controls = document.createElement('div');
+      controls.className = 'cart-item-controls';
+
+      const decBtn = document.createElement('button');
+      decBtn.type = 'button';
+      decBtn.className = 'qty-btn';
+      decBtn.dataset.action = 'dec';
+      decBtn.dataset.slug = item.slug;
+      decBtn.setAttribute('aria-label', STRINGS.decreaseQty(name));
+      decBtn.textContent = '−';
+
+      const qtySpan = document.createElement('span');
+      qtySpan.className = 'qty-value';
+      qtySpan.setAttribute('aria-live', 'polite');
+      qtySpan.textContent = String(item.quantity);
+
+      const incBtn = document.createElement('button');
+      incBtn.type = 'button';
+      incBtn.className = 'qty-btn';
+      incBtn.dataset.action = 'inc';
+      incBtn.dataset.slug = item.slug;
+      incBtn.setAttribute('aria-label', STRINGS.increaseQty(name));
+      incBtn.textContent = '+';
+
+      const remBtn = document.createElement('button');
+      remBtn.type = 'button';
+      remBtn.className = 'remove-item-btn';
+      remBtn.dataset.action = 'remove';
+      remBtn.dataset.slug = item.slug;
+      remBtn.setAttribute('aria-label', STRINGS.removeItem(name));
+      remBtn.textContent = STRINGS.removeText;
+
+      controls.append(decBtn, qtySpan, incBtn, remBtn);
+      details.append(nameEl, metaEl, controls);
+      li.append(picture, details);
       cartItemsList.appendChild(li);
     }
 
@@ -685,6 +744,9 @@ function installLightDismissFallback(dialog) {
   }
 
   openCartBtn.addEventListener('click', openCartDrawer);
+  document.querySelectorAll('[data-open-cart="true"]').forEach((btn) => {
+    btn.addEventListener('click', openCartDrawer);
+  });
   if (closeCartBtn) {
     closeCartBtn.addEventListener('click', closeCartDrawer);
   }
@@ -741,7 +803,7 @@ function installLightDismissFallback(dialog) {
       embeddedCheckoutInstance = null;
     }
     if (checkoutMountEl) {
-      checkoutMountEl.innerHTML = '';
+      checkoutMountEl.replaceChildren();
     }
   }
 
@@ -962,27 +1024,58 @@ function installLightDismissFallback(dialog) {
         STRINGS.orderPaidBody(data.customerName) :
         STRINGS.orderPendingBody;
 
-      orderBodyEl.innerHTML = `
-        <p class="order-intro"></p>
-        <p class="order-intro">${STRINGS.orderBlogNoteHtml}</p>
-        <dl class="order-receipt-grid">
-          <dt>${STRINGS.orderLabelId}</dt><dd class="receipt-id"></dd>
-          <dt>${STRINGS.orderLabelCookies}</dt><dd class="receipt-cookies"></dd>
-          <dt>${STRINGS.orderLabelPickup}</dt><dd class="receipt-pickup"></dd>
-          <dt>${STRINGS.orderLabelSubtotal}</dt><dd>${formatCad(data.amountSubtotal)}</dd>
-          <dt>${STRINGS.orderLabelTax}</dt><dd>${formatCad(data.amountTax)}</dd>
-          <dt><strong>${STRINGS.orderLabelTotal}</strong></dt><dd><strong>${formatCad(data.amountTotal)}</strong></dd>
-        </dl>
-      `;
-      orderBodyEl.querySelector('.order-intro').textContent = introText;
-      orderBodyEl.querySelector('.receipt-id').textContent = data.orderId || data.id;
-      orderBodyEl.querySelector('.receipt-cookies').textContent =
-        data.flavorsSummary || `${data.totalCookies || ''} cookies`;
-      orderBodyEl.querySelector('.receipt-pickup').textContent =
+      const introEl = document.createElement('p');
+      introEl.className = 'order-intro';
+      introEl.textContent = introText;
+
+      const pickupNoteEl = document.createElement('p');
+      pickupNoteEl.className = 'order-intro';
+      const pickupStrong = document.createElement('strong');
+      pickupStrong.textContent = STRINGS.orderBlogNoteLabel;
+      pickupNoteEl.append(
+        pickupStrong,
+        document.createTextNode(` ${STRINGS.orderBlogNoteBody}`)
+      );
+
+      const dl = document.createElement('dl');
+      dl.className = 'order-receipt-grid';
+
+      function appendRow(labelText, valueText, isStrong = false) {
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        if (isStrong) {
+          const dtStrong = document.createElement('strong');
+          dtStrong.textContent = labelText;
+          dt.appendChild(dtStrong);
+          const ddStrong = document.createElement('strong');
+          ddStrong.textContent = valueText;
+          dd.appendChild(ddStrong);
+        } else {
+          dt.textContent = labelText;
+          dd.textContent = valueText;
+        }
+        dl.append(dt, dd);
+      }
+
+      appendRow(STRINGS.orderLabelId, data.orderId || data.id);
+      appendRow(
+        STRINGS.orderLabelCookies,
+        data.flavorsSummary || `${data.totalCookies || ''} cookies`
+      );
+      appendRow(
+        STRINGS.orderLabelPickup,
         data.pickupWindow ||
-        'LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2';
+          'LOUBites, 1150 Burnaby Street, Vancouver BC V6E 1P2'
+      );
+      appendRow(STRINGS.orderLabelSubtotal, formatCad(data.amountSubtotal));
+      appendRow(STRINGS.orderLabelTax, formatCad(data.amountTax));
+      appendRow(STRINGS.orderLabelTotal, formatCad(data.amountTotal), true);
+
+      orderBodyEl.replaceChildren(introEl, pickupNoteEl, dl);
     } catch {
-      orderBodyEl.innerHTML = `<p>${STRINGS.orderError}</p>`;
+      const errP = document.createElement('p');
+      errP.textContent = STRINGS.orderError;
+      orderBodyEl.replaceChildren(errP);
     }
   }
 

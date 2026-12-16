@@ -130,6 +130,134 @@ export const DEFAULT_TASTEMONIALS: TastemonialItem[] = [
   },
 ];
 
+export interface AuthRateLimitRecord {
+  count?: number;
+  windowStartMs?: number;
+  lockedUntilMs?: number;
+}
+
+const RATE_LIMIT_COLLECTION = "securityRateLimits";
+const AUTH_MAX_FAILURES = 5;
+const AUTH_WINDOW_MS = 15 * 60 * 1000;
+
+export function evaluateAuthRateLimit(
+  record: AuthRateLimitRecord | null,
+  nowMs = Date.now()
+): { blocked: boolean; retryAfterSeconds: number } {
+  if (!record) return { blocked: false, retryAfterSeconds: 0 };
+  if (
+    typeof record.lockedUntilMs === "number" &&
+    record.lockedUntilMs > nowMs
+  ) {
+    return {
+      blocked: true,
+      retryAfterSeconds: Math.max(
+        1,
+        Math.ceil((record.lockedUntilMs - nowMs) / 1000)
+      ),
+    };
+  }
+  if (
+    typeof record.windowStartMs === "number" &&
+    nowMs - record.windowStartMs < AUTH_WINDOW_MS &&
+    typeof record.count === "number" &&
+    record.count >= AUTH_MAX_FAILURES
+  ) {
+    const remainingMs = record.windowStartMs + AUTH_WINDOW_MS - nowMs;
+    return {
+      blocked: true,
+      retryAfterSeconds: Math.max(1, Math.ceil(remainingMs / 1000)),
+    };
+  }
+  return { blocked: false, retryAfterSeconds: 0 };
+}
+
+function getAuthRateLimitDocId(
+  req: { headers: Record<string, unknown>; ip?: string },
+  pepper: string
+): string {
+  const forwarded = req.headers["x-forwarded-for"];
+  const rawIp =
+    typeof forwarded === "string" && forwarded.trim()
+      ? forwarded.split(",")[0].trim()
+      : req.ip || "unknown";
+  const digest = crypto
+    .createHash("sha256")
+    .update(`${pepper}:${rawIp}`)
+    .digest("hex");
+  return `auth_${digest}`;
+}
+
+async function checkAuthRateLimit(
+  docId: string
+): Promise<{ blocked: boolean; retryAfterSeconds: number }> {
+  if (isFirestoreUnavailableInEmulator()) {
+    return { blocked: false, retryAfterSeconds: 0 };
+  }
+  const snap = await admin
+    .firestore()
+    .collection(RATE_LIMIT_COLLECTION)
+    .doc(docId)
+    .get();
+  if (!snap.exists) return { blocked: false, retryAfterSeconds: 0 };
+  return evaluateAuthRateLimit(
+    snap.data() as AuthRateLimitRecord,
+    Date.now()
+  );
+}
+
+async function recordAuthFailure(
+  docId: string
+): Promise<{ blocked: boolean; retryAfterSeconds: number }> {
+  if (isFirestoreUnavailableInEmulator()) {
+    return { blocked: false, retryAfterSeconds: 0 };
+  }
+  const ref = admin.firestore().collection(RATE_LIMIT_COLLECTION).doc(docId);
+  const nowMs = Date.now();
+  return admin.firestore().runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    const data = snap.exists ? (snap.data() as AuthRateLimitRecord) : null;
+    const withinWindow =
+      data &&
+      typeof data.windowStartMs === "number" &&
+      nowMs - data.windowStartMs < AUTH_WINDOW_MS;
+
+    const nextCount = withinWindow && typeof data?.count === "number"
+      ? data.count + 1
+      : 1;
+    const windowStartMs = withinWindow && data?.windowStartMs
+      ? data.windowStartMs
+      : nowMs;
+    const lockedUntilMs =
+      nextCount >= AUTH_MAX_FAILURES ? nowMs + AUTH_WINDOW_MS : 0;
+
+    tx.set(ref, {
+      count: nextCount,
+      windowStartMs,
+      lockedUntilMs,
+      updatedAt: new Date(nowMs).toISOString(),
+    });
+
+    if (lockedUntilMs > nowMs) {
+      return {
+        blocked: true,
+        retryAfterSeconds: Math.ceil(AUTH_WINDOW_MS / 1000),
+      };
+    }
+    return { blocked: false, retryAfterSeconds: 0 };
+  });
+}
+
+async function clearAuthRateLimit(docId: string): Promise<void> {
+  if (isFirestoreUnavailableInEmulator()) return;
+  await admin
+    .firestore()
+    .collection(RATE_LIMIT_COLLECTION)
+    .doc(docId)
+    .delete()
+    .catch(() => {});
+}
+
 export function getAdminPasscode(): string {
   try {
     return (
@@ -522,6 +650,17 @@ export const tastemonialsApi = onRequest(
           });
           return;
         }
+        const rateLimitDocId = getAuthRateLimitDocId(req, expected);
+        const rateStatus = await checkAuthRateLimit(rateLimitDocId);
+        if (rateStatus.blocked) {
+          res.setHeader("Cache-Control", "no-store");
+          res.setHeader("Retry-After", String(rateStatus.retryAfterSeconds));
+          res.status(429).json({
+            error: "Too many failed attempts. Please try again later.",
+          });
+          return;
+        }
+
         const body =
           req.body && typeof req.body === "object"
             ? (req.body as Record<string, unknown>)
@@ -530,12 +669,24 @@ export const tastemonialsApi = onRequest(
           typeof body.passcode === "string" ? body.passcode : "";
 
         if (!verifyPasscode(candidate, expected)) {
+          const failureOutcome = await recordAuthFailure(rateLimitDocId);
           await new Promise((resolve) => setTimeout(resolve, 350));
           res.setHeader("Cache-Control", "no-store");
+          if (failureOutcome.blocked) {
+            res.setHeader(
+              "Retry-After",
+              String(failureOutcome.retryAfterSeconds)
+            );
+            res.status(429).json({
+              error: "Too many failed attempts. Please try again later.",
+            });
+            return;
+          }
           res.status(401).json({ error: "Invalid passcode." });
           return;
         }
 
+        await clearAuthRateLimit(rateLimitDocId);
         const token = createAdminToken(expected);
         res.setHeader("Cache-Control", "no-store");
         res.status(200).json({

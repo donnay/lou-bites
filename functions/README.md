@@ -19,7 +19,7 @@ Configuration is managed via parameterized environment variables:
 
 | Variable | Description | Default |
 |---|---|---|
-| `SMTP_CONNECTION_URI` | Full SMTP URI including credentials | `smtps://mail%40loubites.ca:***@smtp.mailgun.org:465` |
+| `SMTP_CONNECTION_URI` | Full SMTP URI including credentials (bound only to `processMailQueue`) | *(Google Cloud Secret Manager via `defineSecret`; `.secret.local` locally)* |
 | `DEFAULT_FROM` | Default sender email & name | `LOUBites <mail@loubites.ca>` |
 | `DEFAULT_REPLY_TO` | Default reply-to inbox | `loubites.ca@gmail.com` |
 | `STRIPE_SECRET_KEY` | Stripe secret or restricted API key (`rk_...` / `sk_...`) | *(Google Cloud Secret Manager via `defineSecret`; `.secret.local` locally)* |
@@ -29,7 +29,7 @@ Configuration is managed via parameterized environment variables:
 | `GA_MEASUREMENT_PROTOCOL_SECRET` | GA4 Measurement Protocol API secret for `G-11WRTS57QT` (`stripeWebhook` `purchase` events) | *(Google Cloud Secret Manager via `defineSecret`)* |
 | `TASTEMONIALS_ADMIN_PASSCODE` | Baker admin passcode for `/admin/` CRUD & `/api/tastemonials` mutations | *(Google Cloud Secret Manager via `defineSecret`; `.secret.local` locally)* |
 
-SMTP parameters are stored in `functions/.env.lou-bites` / `functions/.env.local`, while Stripe keys are stored in Google Cloud Secret Manager (`functions:secrets:set`) for deployed environments and `functions/.secret.local` for the local emulator (all gitignored).
+`DEFAULT_FROM` and `DEFAULT_REPLY_TO` are configured in `functions/.env`, while all secrets (`SMTP_CONNECTION_URI`, Stripe keys/webhooks, `GA_MEASUREMENT_PROTOCOL_SECRET`, `TASTEMONIALS_ADMIN_PASSCODE`) are stored in Google Cloud Secret Manager (`functions:secrets:set`) for deployed environments and `functions/.secret.local` for the local emulator (all gitignored).
 
 ## Stripe Endpoints & Local Webhook Testing
 
@@ -101,6 +101,10 @@ npx -y firebase-tools@latest functions:secrets:prune --project lou-bites
 ```
 
 ## Local Development & Scripts
+
+### Waitlist Notification Trigger (`onWaitlistCreated`)
+
+`onWaitlistCreated` triggers on `waitlist/{entryId}` creation, escapes user fields via `escapeHtml`, and queues the bakery notification email into `/mail` server-side so `/mail` remains locked to Admin SDK only.
 
 ### Tasty-monials JSON & Admin API (`tastemonialsApi`)
 

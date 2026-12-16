@@ -14,33 +14,32 @@ rules_version = '2';
 //   - craving: string (required, enum of allowed signature cookies, immutable) - Selected signature flavor
 //   - newsletter: bool (optional, boolean subscription opt-in, immutable) - VIP drop newsletter preference
 //   - createdAt: timestamp (required, equals request.time / serverTimestamp(), immutable) - Creation timestamp
+//   - notified: bool (server-only via Admin SDK `onWaitlistCreated`, not client-writable)
 //
-// Collection: mail
-// Document ID: {mailId} (auto-generated ID)
-// Fields:
-//   - to: string | list of strings (required, equals 'loubites.ca@gmail.com', 'info@loubites.ca', or single-element list of either, immutable) - Designated recipient only, prevents open relay
-//   - replyTo: string (required, length 5..254, valid email pattern, immutable) - Submitter's email address for direct replies
-//   - message: map (required, immutable) - Outbound email message container
-//     - subject: string (required, length 1..200) - Notification subject line
-//     - text: string (optional if html present, max length 50000) - Plaintext email body
-//     - html: string (optional if text present, max length 50000) - Rich HTML email body
-//   - createdAt: timestamp (required, equals request.time / serverTimestamp(), immutable) - Queue timestamp
+// Collection: mail (Admin-SDK-only)
+// Document ID: {mailId}
+//   - Managed exclusively by Admin SDK Cloud Functions (e.g., `stripeWebhook`,
+//     `onWaitlistCreated`, `processMailQueue`). Client reads and writes are denied.
+//
+// Admin-SDK-Only Collections (denied to clients via root catch-all):
+//   - /orders, /orders_staging, /counters, /siteContent, /securityRateLimits
 //
 // Access Control Summary:
-//   - Default: Deny all reads and writes across the database.
+//   - Default: Deny all reads and writes across the database (`/{document=**}` -> `allow read, write: if false;`).
 //   - /waitlist/{entryId}:
 //     - create: Publicly allowed ONLY if payload strictly adheres to the schema,
 //               types, length bounds, allowed enum values, and serverTimestamp().
+//               Clients cannot set `notified`.
 //     - read, update, delete: Explicitly denied (false) to protect visitor PII
 //               and prevent enumeration, tampering, or deletion. Accessible only
-//               via Firebase Console or Admin SDK.
+//               via Firebase Console or Admin SDK (e.g., `onWaitlistCreated` sets `notified: true`).
 //   - /mail/{mailId}:
-//     - create: Publicly allowed ONLY if recipient is strictly locked to 'loubites.ca@gmail.com'
-//               or 'info@loubites.ca' (preventing open email relay abuse), replyTo is a valid
-//               email, message contains valid subject and content, and createdAt equals request.time.
-//     - read, update, delete: Explicitly denied (false) to all public client SDKs;
-//               processed and updated exclusively by the Firebase Trigger Email
-//               extension running with Admin privileges.
+//     - read, write: Explicitly denied (`allow read, write: if false;`) to all public client SDKs;
+//               written and processed exclusively by Admin SDK Cloud Functions
+//               (such as `stripeWebhook`, `onWaitlistCreated`, and `processMailQueue`).
+//   - /orders, /orders_staging, /counters, /siteContent, /securityRateLimits:
+//     - read, write: Explicitly denied via root catch-all (`allow read, write: if false;`);
+//               Admin-SDK-only.
 // ===============================================================
 
 service cloud.firestore {
@@ -73,32 +72,6 @@ service cloud.firestore {
         email.size() >= 5 &&
         email.size() <= 254 &&
         email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
-    }
-
-    // Validate allowed recipient for outbound trigger email (strictly limited to official bakery addresses)
-    function isValidMailRecipient(to) {
-      return (to is string && (to == 'loubites.ca@gmail.com' || to == 'info@loubites.ca')) ||
-        (to is list && (
-          to == ['loubites.ca@gmail.com'] ||
-          to == ['info@loubites.ca'] ||
-          (to.size() == 1 && (to[0] == 'loubites.ca@gmail.com' || to[0] == 'info@loubites.ca'))
-        ));
-    }
-
-    // Validate message payload structure for outbound trigger email
-    function isValidMailMessage(message) {
-      return message is map &&
-        message.keys().hasAll(['subject']) &&
-        message.keys().hasOnly(['subject', 'text', 'html']) &&
-        message.subject is string &&
-        message.subject.size() >= 1 &&
-        message.subject.size() <= 200 &&
-        (
-          ('html' in message && message.html is string && message.html.size() <= 50000) ||
-          ('text' in message && message.text is string && message.text.size() <= 50000)
-        ) &&
-        (!('html' in message) || (message.html is string && message.html.size() <= 50000)) &&
-        (!('text' in message) || (message.text is string && message.text.size() <= 50000));
     }
 
     // ===============================================================
@@ -162,18 +135,6 @@ service cloud.firestore {
         data.createdAt == request.time;
     }
 
-    function isValidMailEntry(data) {
-      let allowedFields = ['to', 'replyTo', 'message', 'createdAt'];
-
-      return hasRequiredFields(allowedFields) &&
-        hasOnlyAllowedFields(allowedFields) &&
-        isValidMailRecipient(data.to) &&
-        isValidEmail(data.replyTo) &&
-        isValidMailMessage(data.message) &&
-        data.createdAt is timestamp &&
-        data.createdAt == request.time;
-    }
-
     // ===============================================================
     // Default Deny All (Root Catch-All)
     // ===============================================================
@@ -199,12 +160,9 @@ service cloud.firestore {
     // ===============================================================
 
     match /mail/{mailId} {
-      // Public visitors queue notification emails strictly restricted to loubites.ca@gmail.com or info@loubites.ca
-      allow create: if isValidMailEntry(request.resource.data);
-
-      // Explicitly deny read, update, and delete to client SDKs
-      // Only the Firebase Trigger Email extension / Admin SDK can process and update documents
-      allow read, update, delete: if false;
+      // Explicitly deny all client SDK reads and writes; only Admin SDK Cloud Functions
+      // (e.g., stripeWebhook, onWaitlistCreated, processMailQueue) may read or write /mail.
+      allow read, write: if false;
     }
   }
 }

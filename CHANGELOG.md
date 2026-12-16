@@ -41,6 +41,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added `https://lou-bites--*.web.app` preview channel origin support in `createCheckoutSession` (`functions/src/stripe.ts`) and synchronized the Firebase Hosting `staging` preview channel with current production assets.
 
 ### Security
+- **Full Security Hardening Pass (Secrets, Rules, CSP, Auth Rate Limiting & Dependencies)**:
+  - Migrated `SMTP_CONNECTION_URI` in `functions/src/index.ts` from `defineString` to `defineSecret` bound exclusively to `processMailQueue`, enforced `from: defaultFrom`, and added header newline stripping (`sanitizeHeaderValue`).
+  - Locked `/mail/{mailId}` in `firestore.rules` to Admin SDK only (`allow read, write: if false;`) and added the `onWaitlistCreated` Firestore trigger (`functions/src/index.ts`) using `escapeHtml` so client scripts no longer write HTML emails directly to `/mail`.
+  - Upgraded `nodemailer` to `10.x` (`npm audit` clean of all critical, high, and low advisories).
+  - Added Firestore-backed per-IP failure rate limiting on `POST /api/tastemonials/auth` (`securityRateLimits`, max 5 failures per 15-minute window -> HTTP `429` + `Retry-After`) in `functions/src/tastemonials.ts`.
+  - Added `Cache-Control: no-store` to `createCheckoutSession` and `getCheckoutSession` (`functions/src/stripe.ts`), and removed `customerEmail`, `pickupNotes`, and last names from `getCheckoutSession` responses.
+  - Eliminated all inline `<script>` tags, inline `onclick` handlers, and `innerHTML` sinks across `public/*.html` and `public/cart.js` (extracted `public/gtag-init.js` and `public/site.js`), and tightened `Content-Security-Policy` in `firebase.json` by removing `'unsafe-inline'` from `script-src` and adding `object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';`.
 - **Removed Hardcoded Mailgun SMTP Default**:
   - Removed the hardcoded `SMTP_CONNECTION_URI` default from `functions/src/index.ts` so outbound SMTP credentials are sourced strictly from gitignored environment configuration (`functions/.env.lou-bites` / runtime env).
 

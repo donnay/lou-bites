@@ -317,6 +317,12 @@ npx -y firebase-tools@latest functions:secrets:set TASTEMONIALS_ADMIN_PASSCODE -
 npx -y firebase-tools@latest deploy --only hosting,functions:tastemonialsApi --project lou-bites --non-interactive
 ```
 
+### Security Architecture & Secrets
+
+- **All sensitive credentials live in Secret Manager (`defineSecret`)**: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY_STAGING`, `STRIPE_WEBHOOK_SECRET_STAGING`, `GA_MEASUREMENT_PROTOCOL_SECRET`, `TASTEMONIALS_ADMIN_PASSCODE`, and `SMTP_CONNECTION_URI` (bound only to `processMailQueue`).
+- **Firestore rules (`firestore.rules`)**: Client writes are restricted to validated `/waitlist` creations; `/mail` notifications are queued server-side via `onWaitlistCreated` and `stripeWebhook`, while `/orders`, `/orders_staging`, `/counters`, `/siteContent`, and `/securityRateLimits` are Admin-SDK-only.
+- **Strict script CSP (`firebase.json`)**: All storefront JS lives in external modules (`site.js`, `cart.js`, `tastemonials.js`, `gtag-init.js`, `admin/admin.js`) with zero inline scripts (`'unsafe-inline'` removed from `script-src`) and `object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';`.
+
 ---
 
 ## Releases & Changelog

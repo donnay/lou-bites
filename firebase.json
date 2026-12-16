@@ -49,7 +49,7 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' https://www.gstatic.com https://www.googletagmanager.com https://js.stripe.com https://*.js.stripe.com https://checkout.stripe.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self' https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; connect-src 'self' https://firestore.googleapis.com https://*.firebaseio.com https://*.googleapis.com https://*.google-analytics.com https://api.stripe.com https://checkout.stripe.com https://r.stripe.com;"
+            "value": "default-src 'self'; script-src 'self' https://www.gstatic.com https://www.googletagmanager.com https://js.stripe.com https://*.js.stripe.com https://checkout.stripe.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self' https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; connect-src 'self' https://firestore.googleapis.com https://*.firebaseio.com https://*.googleapis.com https://*.google-analytics.com https://api.stripe.com https://checkout.stripe.com https://r.stripe.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
           }
         ]
       },
@@ -136,6 +136,24 @@
       },
       {
         "source": "/tastemonials.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/site.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/gtag-init.js",
         "headers": [
           {
             "key": "Cache-Control",

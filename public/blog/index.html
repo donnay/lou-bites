@@ -3,13 +3,7 @@
   <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-11WRTS57QT"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-11WRTS57QT');
-    </script>
+    <script src="/gtag-init.js?v=20261216"></script>
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -407,59 +401,8 @@
       </div>
     </footer>
 
-    <script>
-      (function () {
-        const siteHeader = document.querySelector('.site-header');
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-
-        function closeMobileMenu() {
-          if (!siteHeader || !mobileMenuBtn) return;
-          siteHeader.classList.remove('menu-open');
-          mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        }
-
-        if (mobileMenuBtn && siteHeader) {
-          mobileMenuBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isOpen = siteHeader.classList.toggle('menu-open');
-            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
-          });
-
-          siteHeader.querySelectorAll('.nav-links a').forEach((link) => {
-            link.addEventListener('click', closeMobileMenu);
-          });
-
-          document.addEventListener('click', (e) => {
-            if (siteHeader.classList.contains('menu-open') && !siteHeader.contains(e.target)) {
-              closeMobileMenu();
-            }
-          });
-
-          document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && siteHeader.classList.contains('menu-open')) {
-              closeMobileMenu();
-              mobileMenuBtn.focus();
-            }
-          });
-        }
-
-        if (siteHeader && (!window.CSS || !CSS.supports('container-type', 'scroll-state'))) {
-          let lastY = window.scrollY;
-          window.addEventListener('scroll', () => {
-            const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
-            if (y === lastY) return;
-            siteHeader.classList.toggle('is-hidden', y > lastY && y > siteHeader.offsetHeight);
-            lastY = y;
-          }, { passive: true });
-        }
-
-        // Auto-hide temporary holiday break banners after Jan 19, 2027 at noon PT
-        if (Date.now() >= Date.parse("2027-01-19T20:00:00Z")) {
-          document.querySelectorAll("[data-holiday-until]").forEach((el) => { el.hidden = true; });
-        }
-      })();
-    </script>
-    <script type="module" src="/cart.js?v=20261201e"></script>
+    <script type="module" src="/site.js?v=20261216"></script>
+    <script type="module" src="/cart.js?v=20261216c"></script>
     <script type="module" src="/tastemonials.js?v=20261216b"></script>
   </body>
 </html>

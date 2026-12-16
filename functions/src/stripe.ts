@@ -547,6 +547,7 @@ function createCheckoutSessionHandler(config: EnvStripeConfig) {
           return_url: `${origin}${basePath}?session_id={CHECKOUT_SESSION_ID}`,
         });
 
+        res.setHeader("Cache-Control", "no-store");
         res.status(200).json({
           sessionId: session.id,
           clientSecret: session.client_secret,
@@ -618,7 +619,6 @@ function getCheckoutSessionHandler(config: EnvStripeConfig) {
           session,
           "pickupWindow"
         );
-        const pickupNotes = extractCustomFieldValue(session, "pickupNotes");
 
         let orderId: string | null = null;
         if (isFirestoreUnavailableInEmulator()) {
@@ -645,6 +645,11 @@ function getCheckoutSessionHandler(config: EnvStripeConfig) {
               : null;
         }
 
+        const firstNameOnly =
+          (session.customer_details?.name || "").trim().split(/\s+/)[0] ||
+          null;
+
+        res.setHeader("Cache-Control", "no-store");
         res.status(200).json({
           id: session.id,
           orderId,
@@ -656,12 +661,10 @@ function getCheckoutSessionHandler(config: EnvStripeConfig) {
           amountDiscount: session.total_details?.amount_discount ?? 0,
           amountTotal: session.amount_total,
           currency: session.currency || "cad",
-          customerEmail: session.customer_details?.email || null,
-          customerName: session.customer_details?.name || null,
+          customerName: firstNameOnly,
           flavorsSummary: session.metadata?.flavors_summary || null,
           totalCookies: Number(session.metadata?.total_cookies || 0),
           pickupWindow: formatPickupWindowLabel(pickupWindowRaw, locale),
-          pickupNotes,
         });
       } catch (error: unknown) {
         logger.error(
