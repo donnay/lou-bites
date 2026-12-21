@@ -1022,11 +1022,6 @@ main {
   color: #ffffff;
 }
 
-.sticker-midnight {
-  background: #1c3144;
-  color: #ffffff;
-}
-
 .sticker-violet {
   background: #5b2c6f;
   color: #ffffff;
@@ -1035,11 +1030,6 @@ main {
 .sticker-pistachio {
   background: #b7d968;
   color: #1f2e0c;
-}
-
-.sticker-yam {
-  background: #b5441c;
-  color: #ffffff;
 }
 
 /* Ingredients & Allergens Interactive Accordion */

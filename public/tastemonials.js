@@ -48,17 +48,6 @@ const SEED_TASTEMONIALS = [
     published: true,
     order: 3,
   },
-  {
-    id: 'tm_seed_05',
-    quote:
-      'Ordered the Oat & Date Chocolate Loaf and Roasted Yam Brownies for Sunday brunch — naturally sweet, super moist, and our gluten-free guests loved them.',
-    quoteEs:
-      'Pedimos el Oat & Date Chocolate Loaf y los Roasted Yam Brownies para el brunch del domingo: naturalmente dulces, húmedos y perfectos sin gluten.',
-    author: 'Priya S.',
-    flavor: 'Oat & Date Chocolate Loaf',
-    published: true,
-    order: 4,
-  },
 ];
 
 const isSpanish =

@@ -8,7 +8,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://loubites.ca/es/"/>
     <xhtml:link rel="alternate" hreflang="es-419" href="https://loubites.ca/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loubites.ca/"/>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -61,16 +61,6 @@
       <image:title>LOUBites — Pistachio Dream Cookie</image:title>
       <image:caption>Gluten-free, no sugar added gourmet cookie baked with pistachio butter, gluten-free oat flour, sugar-free chocolate chunks, and roasted chopped pistachios, crowned with velvety pistachio cream.</image:caption>
     </image:image>
-    <image:image>
-      <image:loc>https://lou-bites.web.app/images/brownie-roasted-yam.png</image:loc>
-      <image:title>LOUBites — Roasted Yam Brownies</image:title>
-      <image:caption>Gluten-free, no-sugar-added fudgy cacao brownies crafted with roasted yam purée, almond butter, dark chocolate chunks, toasted pecans, gluten-free oat flour, sugar-free maple syrup, and flaky sea salt.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://lou-bites.web.app/images/loaf-oat-date-chocolate.png</image:loc>
-      <image:title>LOUBites — Oat &amp; Date Chocolate Loaf</image:title>
-      <image:caption>Gluten-free, no-sugar-added moist chocolate loaf naturally sweetened with pitted dates, blended with gluten-free oat flour, cocoa powder, coconut oil, and sugar-free chocolate chunks.</image:caption>
-    </image:image>
   </url>
   <url>
     <loc>https://loubites.ca/es/</loc>
@@ -78,7 +68,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://loubites.ca/es/"/>
     <xhtml:link rel="alternate" hreflang="es-419" href="https://loubites.ca/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loubites.ca/"/>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -130,16 +120,6 @@
       <image:loc>https://lou-bites.web.app/images/cookie-pistachio-dream-v2.png</image:loc>
       <image:title>LOUBites — Galleta Pistachio Dream</image:title>
       <image:caption>Galleta gourmet sin gluten y sin azúcar añadida con crema real de pistache, trozos de chocolate sin azúcar y pistaches tostados, coronada con roseta de crema de pistache.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://lou-bites.web.app/images/brownie-roasted-yam.png</image:loc>
-      <image:title>LOUBites — Roasted Yam Brownies</image:title>
-      <image:caption>Brownies húmedos de cacao sin gluten y sin azúcar añadida con puré de camote asado, crema de almendra, nueces pecanas tostadas, jarabe estilo maple sin azúcar y escamas de sal marina.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://lou-bites.web.app/images/loaf-oat-date-chocolate.png</image:loc>
-      <image:title>LOUBites — Oat &amp; Date Chocolate Loaf</image:title>
-      <image:caption>Suave panqué artesanal de chocolate sin gluten y sin azúcar añadida endulzado naturalmente con dátiles, harina de avena sin gluten, cacao en polvo, aceite de coco y trozos de chocolate sin azúcar.</image:caption>
     </image:image>
   </url>
   <url>

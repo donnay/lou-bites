@@ -17,8 +17,6 @@ const CART_STORAGE_KEY = IS_STAGING_ENV
 const BOX_SIZE = 6;
 const BOX_PRICE_CENTS = 3750;
 const SINGLE_PRICE_CENTS = 650;
-const BROWNIE_BOX_PRICE_CENTS = 2500;
-const BROWNIE_SINGLE_PRICE_CENTS = 450;
 const MAX_COOKIES = 120;
 
 const CATALOG = {
@@ -112,24 +110,6 @@ const CATALOG = {
     unitCents: SINGLE_PRICE_CENTS,
     bundleGroup: 'cookie',
   },
-  'roasted-yam-brownies': {
-    slug: 'roasted-yam-brownies',
-    nameEn: 'Roasted Yam Brownies',
-    nameEs: 'Roasted Yam Brownies',
-    image: '/images/brownie-roasted-yam.webp?v=20261201',
-    fallbackImage: '/images/brownie-roasted-yam.png?v=20261201',
-    unitCents: BROWNIE_SINGLE_PRICE_CENTS,
-    bundleGroup: 'brownie',
-  },
-  'oat-date-chocolate-loaf': {
-    slug: 'oat-date-chocolate-loaf',
-    nameEn: 'Oat & Date Chocolate Loaf',
-    nameEs: 'Oat & Date Chocolate Loaf',
-    image: '/images/loaf-oat-date-chocolate.webp?v=20261201',
-    fallbackImage: '/images/loaf-oat-date-chocolate.png?v=20261201',
-    unitCents: 1500,
-    bundleGroup: 'loaf',
-  },
 };
 
 const isSpanish = (document.documentElement.lang || '').toLowerCase().startsWith('es');
@@ -137,24 +117,17 @@ const isSpanish = (document.documentElement.lang || '').toLowerCase().startsWith
 const STRINGS = isSpanish ? {
   cartLabel: 'Caja',
   emptyTitle: 'Tu caja de galletas está vacía',
-  emptyBody: 'Combina 6 galletas de 5 oz por $37.50 CAD ($6.50 c/u), pide Roasted Yam Brownies a $4.50 CAD c/u (Caja de 6 por $25 CAD) o el Oat & Date Chocolate Loaf de 23 oz / 650 g por $15 CAD.',
-  boxProgressNeed: (rem, isBrownie) =>
-    isBrownie ?
-    `Agrega ${rem} ${rem === 1 ? 'brownie más' : 'brownies más'} para completar tu Caja de 6 Brownies ($25.00 CAD — ¡ahorra $2.00!)` : `Agrega ${rem} ${rem === 1 ? 'galleta más' : 'galletas más'} para completar tu Caja de 6 ($37.50 CAD — ¡ahorra $1.50!)`,
+  emptyBody: 'Combina 6 galletas gigantes de 5 oz por $37.50 CAD ($6.50 c/u) — ¡ahorra $1.50 por caja!',
+  boxProgressNeed: (rem) =>
+    `Agrega ${rem} ${rem === 1 ? 'galleta más' : 'galletas más'} para completar tu Caja de 6 ($37.50 CAD — ¡ahorra $1.50!)`,
   boxSummaryBoxes: (totals) => {
     const parts = [];
     if (totals.cookieBoxes > 0) parts.push(`${totals.cookieBoxes} Caja${totals.cookieBoxes > 1 ? 's' : ''} de 6 Galletas ($37.50 c/u)`);
-    if (totals.brownieBoxes > 0) parts.push(`${totals.brownieBoxes} Caja${totals.brownieBoxes > 1 ? 's' : ''} de 6 Brownies ($25.00 c/u)`);
     if (totals.cookieSingles > 0) parts.push(`${totals.cookieSingles} ${totals.cookieSingles === 1 ? 'galleta individual' : 'galletas individuales'} ($6.50 c/u)`);
-    if (totals.brownieSingles > 0) parts.push(`${totals.brownieSingles} ${totals.brownieSingles === 1 ? 'brownie individual' : 'brownies individuales'} ($4.50 c/u)`);
-    if (totals.loafTotal > 0) parts.push(`${totals.loafTotal} ${totals.loafTotal === 1 ? 'Panqué (23 oz)' : 'Panqués (23 oz)'} ($15.00 c/u)`);
     const base = parts.join(' + ');
     return totals.savingsCents > 0 ? `${base} • ¡Ahorras ${formatCad(totals.savingsCents)}!` : base;
   },
-  itemPriceMeta: (info) =>
-    info.bundleGroup === 'brownie' ?
-    `${formatCad(info.unitCents)} c/u • Caja de 6 por $25.00 CAD` : info.bundleGroup === 'loaf' ?
-    `${formatCad(info.unitCents)} c/u • 23 oz / 650 g` : `${formatCad(info.unitCents)} c/u`,
+  itemPriceMeta: (info) => `${formatCad(info.unitCents)} c/u`,
   decreaseQty: (name) => `Quitar una ${name}`,
   increaseQty: (name) => `Agregar una ${name}`,
   removeItem: (name) => `Eliminar ${name}`,
@@ -183,24 +156,17 @@ const STRINGS = isSpanish ? {
 } : {
   cartLabel: 'Box',
   emptyTitle: 'Your cookie box is empty',
-  emptyBody: 'Mix & match any 6 giant 5 oz cookies for $37.50 CAD ($6.50 ea), order Roasted Yam Brownies at $4.50 CAD each (Box of 6 for $25 CAD), or add our 23 oz / 650 g Oat & Date Chocolate Loaf for $15 CAD.',
-  boxProgressNeed: (rem, isBrownie) =>
-    isBrownie ?
-    `Add ${rem} more ${rem === 1 ? 'brownie' : 'brownies'} to unlock a 6-Brownie Box ($25.00 CAD — save $2.00!)` : `Add ${rem} more ${rem === 1 ? 'cookie' : 'cookies'} to unlock a 6-Cookie Box ($37.50 CAD — save $1.50!)`,
+  emptyBody: 'Mix & match any 6 giant 5 oz cookies for $37.50 CAD ($6.50 ea) — save $1.50 per box!',
+  boxProgressNeed: (rem) =>
+    `Add ${rem} more ${rem === 1 ? 'cookie' : 'cookies'} to unlock a 6-Cookie Box ($37.50 CAD — save $1.50!)`,
   boxSummaryBoxes: (totals) => {
     const parts = [];
     if (totals.cookieBoxes > 0) parts.push(`${totals.cookieBoxes} × 6-Cookie Box ($37.50 ea)`);
-    if (totals.brownieBoxes > 0) parts.push(`${totals.brownieBoxes} × 6-Brownie Box ($25.00 ea)`);
     if (totals.cookieSingles > 0) parts.push(`${totals.cookieSingles} Single ${totals.cookieSingles === 1 ? 'Cookie' : 'Cookies'} ($6.50 ea)`);
-    if (totals.brownieSingles > 0) parts.push(`${totals.brownieSingles} Single ${totals.brownieSingles === 1 ? 'Brownie' : 'Brownies'} ($4.50 ea)`);
-    if (totals.loafTotal > 0) parts.push(`${totals.loafTotal} × Chocolate Loaf 23 oz ($15.00 ea)`);
     const base = parts.join(' + ');
     return totals.savingsCents > 0 ? `${base} • Saving ${formatCad(totals.savingsCents)}!` : base;
   },
-  itemPriceMeta: (info) =>
-    info.bundleGroup === 'brownie' ?
-    `${formatCad(info.unitCents)} ea • Box of 6 for $25.00 CAD` : info.bundleGroup === 'loaf' ?
-    `${formatCad(info.unitCents)} ea • 23 oz / 650 g` : `${formatCad(info.unitCents)} ea`,
+  itemPriceMeta: (info) => `${formatCad(info.unitCents)} ea`,
   decreaseQty: (name) => `Decrease quantity of ${name}`,
   increaseQty: (name) => `Increase quantity of ${name}`,
   removeItem: (name) => `Remove ${name}`,
@@ -271,61 +237,32 @@ function saveCart(items) {
 
 function computeTotals(items) {
   let cookieTotal = 0;
-  let brownieTotal = 0;
-  let loafTotal = 0;
   for (const item of items) {
-    const info = CATALOG[item.slug];
-    if (info && info.bundleGroup === 'brownie') {
-      brownieTotal += item.quantity;
-    } else if (info && info.bundleGroup === 'loaf') {
-      loafTotal += item.quantity;
-    } else {
-      cookieTotal += item.quantity;
-    }
+    cookieTotal += item.quantity;
   }
-  const totalCookies = cookieTotal + brownieTotal + loafTotal;
+  const totalCookies = cookieTotal;
   const cookieBoxes = Math.floor(cookieTotal / BOX_SIZE);
   const cookieSingles = cookieTotal % BOX_SIZE;
-  const brownieBoxes = Math.floor(brownieTotal / BOX_SIZE);
-  const brownieSingles = brownieTotal % BOX_SIZE;
 
-  const boxes = cookieBoxes + brownieBoxes;
-  const singles = cookieSingles + brownieSingles + loafTotal;
+  const boxes = cookieBoxes;
+  const singles = cookieSingles;
   const subtotalCents =
     cookieBoxes * BOX_PRICE_CENTS +
-    cookieSingles * SINGLE_PRICE_CENTS +
-    brownieBoxes * BROWNIE_BOX_PRICE_CENTS +
-    brownieSingles * BROWNIE_SINGLE_PRICE_CENTS +
-    loafTotal * 1500;
-  const fullSingleCents =
-    cookieTotal * SINGLE_PRICE_CENTS +
-    brownieTotal * BROWNIE_SINGLE_PRICE_CENTS +
-    loafTotal * 1500;
+    cookieSingles * SINGLE_PRICE_CENTS;
+  const fullSingleCents = cookieTotal * SINGLE_PRICE_CENTS;
   const savingsCents = Math.max(0, fullSingleCents - subtotalCents);
 
-  let remainderToNextBox = 0;
-  let progressIsBrownie = false;
-  if (cookieSingles > 0) {
-    remainderToNextBox = BOX_SIZE - cookieSingles;
-    progressIsBrownie = false;
-  } else if (brownieSingles > 0) {
-    remainderToNextBox = BOX_SIZE - brownieSingles;
-    progressIsBrownie = true;
-  }
+  const remainderToNextBox = cookieSingles > 0 ? BOX_SIZE - cookieSingles : 0;
 
   return {
     totalCookies,
     cookieBoxes,
     cookieSingles,
-    brownieBoxes,
-    brownieSingles,
-    loafTotal,
     boxes,
     singles,
     subtotalCents,
     savingsCents,
     remainderToNextBox,
-    progressIsBrownie,
   };
 }
 
@@ -479,7 +416,7 @@ function installLightDismissFallback(dialog) {
           'cart-box-hint cart-box-complete';
         hint.textContent =
           totals.remainderToNextBox > 0 ?
-          STRINGS.boxProgressNeed(totals.remainderToNextBox, totals.progressIsBrownie) :
+          STRINGS.boxProgressNeed(totals.remainderToNextBox) :
           STRINGS.boxSummaryBoxes(totals);
 
         const track = document.createElement('div');

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+- **Roasted Yam Brownies & Oat & Date Chocolate Loaf**:
+  - Removed `roasted-yam-brownies`, `brownie-box-6`, and `oat-date-chocolate-loaf` from the backend Stripe catalog and allocation logic (`functions/src/catalog.ts`) and from the bilingual Cookie Box cart (`public/cart.js`), leaving the 10 signature cookies (6 classic + 4 gluten-free/no-sugar-added) and `$37.50 CAD` 6-Cookie Box / `$6.50 CAD` single cookie pricing.
+  - Removed both product cards, JSON-LD entries, waitlist craving options, and references across the English/Spanish storefronts (`public/index.html`, `public/es/index.html`), blog pages (`public/blog/index.html`, `public/es/blog/index.html`), admin flavor dropdown (`public/admin/index.html`), default tasty-monial seeds (`public/tastemonials.js`, `functions/src/tastemonials.ts`), SEO/discovery files (`public/sitemap.xml`, `public/llms.txt`, `public/.well-known/ard.json`), unused sticker styles (`public/styles.css`), and `README.md`.
+  - Retained the four image assets (`public/images/brownie-roasted-yam.*`, `public/images/loaf-oat-date-chocolate.*`) on disk so historical customer order confirmation emails keep working images.
+  - Bumped `/cart.js` and `/tastemonials.js` cache-buster query strings to `?v=20261221`.
+
 ### Added
 - **Tasty-monials Carousel, Firebase JSON Store & Hidden Admin CRUD Screen**:
   - Added 2nd Gen Cloud Function `tastemonialsApi` (`functions/src/tastemonials.ts`, exported in `functions/src/index.ts`, wired via `/api/tastemonials/**` in `firebase.json`) storing the tasty-monials JSON document in Firestore (`siteContent/tastemonials`) with 5 seeded LOUBites sample reviews (`quote`, optional `quoteEs`, `Firstname L.` attribution, optional `flavor`, `published`, and `order`) and `TASTEMONIALS_ADMIN_PASSCODE` Secret Manager protection (`POST /auth`, `GET /`, `POST /`, `PUT /bulk`, `PUT /:id`, `DELETE /:id`).

@@ -9,7 +9,7 @@ Hosted on [Firebase Hosting](https://lou-bites.web.app) with native 2nd-generati
 ## Highlights & Features
 
 - **Artisanal Light Cream Bakeshop Design**: Warm bakery palette (`#FAF6EE`), elegant Cormorant Garamond / Plus Jakarta Sans typography, and official deep brown brand logo (`#4D271A`).
-- **Complete 12-Item Signature Menu**:
+- **Complete 10-Cookie Signature Menu**:
   1. *Brown Butter Chocolate Chip* (Maldon Sea Salt)
   2. *Cookie Monster* (White & Dark Chocolate, Golden Oreo® & Oreo®)
   3. *M&M's® & Pretzel* (Salted Pretzels & Espresso)
@@ -20,12 +20,10 @@ Hosted on [Firebase Hosting](https://lou-bites.web.app) with native 2nd-generati
   8. *Chocolate Chip Pecan* (Gluten-Free • Keto-Friendly • No Sugar Added • Whole & Chopped Pecans)
   9. *Double Chocolate* (Gluten-Free • No Sugar Added • Fudgy Brownie Crumb & Dark Chocolate Drizzle)
   10. *Pistachio Dream* (Gluten-Free • No Sugar Added • Pistachio Cream Swirl & Roasted Pistachios)
-  11. *Roasted Yam Brownies* (Gluten-Free • No Sugar Added • Cacao, Almond Butter, Pecans & Flaky Sea Salt)
-  12. *Oat & Date Chocolate Loaf* (Gluten-Free • No Sugar Added • Whole Dates, Gluten-Free Oat Flour & Dark Chocolate Chunks)
 - **Interactive Dietary Filtering**: Instant client-side filter chips (*All Bakes*, *No Sugar Added*, *Classic Sweetened*, *Nut-Free*, *Gluten-Free*) with floating confirmation toasts.
 - **Meet Chef Luis Section**: Dedicated founder spotlight featuring Chef Luis's culinary biography, bakeshop roots, and portrait photography.
 - **Bilingual (English & Spanish)**: Full visual and functional parity between English (`/`) and Latin American Spanish (`/es/`) with accessible language switching and SEO `hreflang` tags.
-- **Online Cookie Box Cart & Stripe Embedded Checkout**: Bilingual slide-over Cookie Box cart (`public/cart.js`) supporting 6-Cookie Boxes (`$37.50 CAD`), 6-Brownie Boxes (`$25.00 CAD`), `$15.00 CAD` Oat & Date Chocolate Loaves, and single bakes for Saturday Vancouver pickup, backed by Google Cloud Secret Manager Stripe credentials (`defineSecret`) and webhook fulfillment (`/orders` + `/mail`).
+- **Online Cookie Box Cart & Stripe Embedded Checkout**: Bilingual slide-over Cookie Box cart (`public/cart.js`) supporting 6-Cookie Boxes (`$37.50 CAD`) and single 5 oz cookies (`$6.50 CAD`) for Saturday Vancouver pickup, backed by Google Cloud Secret Manager Stripe credentials (`defineSecret`) and webhook fulfillment (`/orders` + `/mail`).
 - **Batch #01 VIP Waitlist**: Interactive reservation form backed by Cloud Firestore with anti-spam honeypot defense.
 - **Transactional Notifications (2nd Gen Cloud Function)**: Standalone Node.js 22 LTS serverless function (`processMailQueue`) listening to Firestore and delivering branded RSVP & order emails via Mailgun SMTP with delivery status tracking.
 - **Core Web Vitals & Performance**: Next-generation WebP images with responsive `<picture>` tags, high fetch priority on LCP hero media, and long-lived immutable cache headers.

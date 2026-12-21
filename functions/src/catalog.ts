@@ -12,7 +12,7 @@ export interface CookieCatalogItem {
   priceId: string;
   unitAmountCents: number;
   imageUrl: string;
-  bundleGroup: "cookie" | "brownie" | "loaf";
+  bundleGroup: "cookie";
 }
 
 export interface CartItemInput {
@@ -48,20 +48,7 @@ export const BOX_6_PRODUCT = {
   imageUrl: `${SITE_IMAGE_BASE}/hero-cookie.png?v=${IMAGE_ASSET_VERSION}`,
 } as const;
 
-export const BROWNIE_BOX_6_PRODUCT = {
-  slug: "brownie-box-6",
-  nameEn: "Roasted Yam Brownies — Box of 6",
-  nameEs: "Roasted Yam Brownies — Caja de 6",
-  productId: "prod_Vj75KyhorcnsMj",
-  priceId: "price_1UherERPuHEUuWpiECUKXRfn",
-  bundleSize: 6,
-  unitAmountCents: 2500,
-  imageUrl: `${SITE_IMAGE_BASE}/brownie-roasted-yam.png?v=${IMAGE_ASSET_VERSION}`,
-} as const;
-
 export const SINGLE_COOKIE_PRICE_CENTS = 650;
-export const SINGLE_BROWNIE_PRICE_CENTS = 450;
-export const SINGLE_LOAF_PRICE_CENTS = 1500;
 export const MAX_TOTAL_COOKIES_PER_ORDER = 120;
 
 export const COOKIE_CATALOG: Record<string, CookieCatalogItem> = {
@@ -165,26 +152,6 @@ export const COOKIE_CATALOG: Record<string, CookieCatalogItem> = {
     imageUrl: `${SITE_IMAGE_BASE}/cookie-pistachio-dream-v2.png?v=${IMAGE_ASSET_VERSION}`,
     bundleGroup: "cookie",
   },
-  "roasted-yam-brownies": {
-    slug: "roasted-yam-brownies",
-    nameEn: "Roasted Yam Brownies",
-    nameEs: "Roasted Yam Brownies",
-    productId: "prod_Vj6HBEVH9vH2Ce",
-    priceId: "price_1UherDRPuHEUuWpi7ES2r8Ct",
-    unitAmountCents: SINGLE_BROWNIE_PRICE_CENTS,
-    imageUrl: `${SITE_IMAGE_BASE}/brownie-roasted-yam.png?v=${IMAGE_ASSET_VERSION}`,
-    bundleGroup: "brownie",
-  },
-  "oat-date-chocolate-loaf": {
-    slug: "oat-date-chocolate-loaf",
-    nameEn: "Oat & Date Chocolate Loaf",
-    nameEs: "Oat & Date Chocolate Loaf",
-    productId: "prod_Vj6LlaLZFpah78",
-    priceId: "price_1Uhf1jRPuHEUuWpiRRNkPwF8",
-    unitAmountCents: SINGLE_LOAF_PRICE_CENTS,
-    imageUrl: `${SITE_IMAGE_BASE}/loaf-oat-date-chocolate.png?v=${IMAGE_ASSET_VERSION}`,
-    bundleGroup: "loaf",
-  },
 };
 
 function toCheckoutLineItem(
@@ -223,9 +190,6 @@ function toCheckoutLineItem(
  * Validates cart items against the authoritative server catalog:
  * - Standard $6.50 cookies bundle in multiples of 6 into the $37.50 CAD 6-Cookie Box
  *   (with remaining singles at $6.50 CAD).
- * - Roasted Yam Brownies ($4.50 CAD single) bundle in multiples of 6 into the
- *   $25.00 CAD 6-Brownie Box (with remaining singles at $4.50 CAD).
- * - Oat & Date Chocolate Loaf (23 oz / 650 g) is billed individually at $15.00 CAD.
  */
 export function buildOrderAllocation(
   rawItems: unknown,
@@ -262,8 +226,6 @@ export function buildOrderAllocation(
   const normalizedItems: OrderAllocation["normalizedItems"] = [];
   const cookieItems: Array<{ slug: string; quantity: number }> = [];
   let cookieTotal = 0;
-  let brownieTotal = 0;
-  let loafTotal = 0;
   let totalCookies = 0;
 
   for (const [slug, quantity] of mergedQuantities.entries()) {
@@ -274,14 +236,8 @@ export function buildOrderAllocation(
         `Maximum ${MAX_TOTAL_COOKIES_PER_ORDER} items per online order.`
       );
     }
-    if (item.bundleGroup === "brownie") {
-      brownieTotal += quantity;
-    } else if (item.bundleGroup === "loaf") {
-      loafTotal += quantity;
-    } else {
-      cookieTotal += quantity;
-      cookieItems.push({ slug, quantity });
-    }
+    cookieTotal += quantity;
+    cookieItems.push({ slug, quantity });
     normalizedItems.push({
       slug,
       nameEn: item.nameEn,
@@ -292,11 +248,6 @@ export function buildOrderAllocation(
 
   const cookieBoxesCount = Math.floor(cookieTotal / BOX_6_PRODUCT.bundleSize);
   const cookieSinglesCount = cookieTotal % BOX_6_PRODUCT.bundleSize;
-
-  const brownieBoxesCount = Math.floor(
-    brownieTotal / BROWNIE_BOX_6_PRODUCT.bundleSize
-  );
-  const brownieSinglesCount = brownieTotal % BROWNIE_BOX_6_PRODUCT.bundleSize;
 
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
   if (cookieBoxesCount > 0) {
@@ -325,51 +276,14 @@ export function buildOrderAllocation(
     }
   }
 
-  if (brownieBoxesCount > 0) {
-    lineItems.push(
-      toCheckoutLineItem(
-        BROWNIE_BOX_6_PRODUCT,
-        brownieBoxesCount,
-        useInlinePriceData,
-        locale
-      )
-    );
-  }
-  if (brownieSinglesCount > 0) {
-    lineItems.push(
-      toCheckoutLineItem(
-        COOKIE_CATALOG["roasted-yam-brownies"],
-        brownieSinglesCount,
-        useInlinePriceData,
-        locale
-      )
-    );
-  }
-  if (loafTotal > 0) {
-    lineItems.push(
-      toCheckoutLineItem(
-        COOKIE_CATALOG["oat-date-chocolate-loaf"],
-        loafTotal,
-        useInlinePriceData,
-        locale
-      )
-    );
-  }
-
-  const boxesCount = cookieBoxesCount + brownieBoxesCount;
-  const singlesCount = cookieSinglesCount + brownieSinglesCount + loafTotal;
+  const boxesCount = cookieBoxesCount;
+  const singlesCount = cookieSinglesCount;
 
   const subtotalCents =
     cookieBoxesCount * BOX_6_PRODUCT.unitAmountCents +
-    cookieSinglesCount * SINGLE_COOKIE_PRICE_CENTS +
-    brownieBoxesCount * BROWNIE_BOX_6_PRODUCT.unitAmountCents +
-    brownieSinglesCount * SINGLE_BROWNIE_PRICE_CENTS +
-    loafTotal * SINGLE_LOAF_PRICE_CENTS;
+    cookieSinglesCount * SINGLE_COOKIE_PRICE_CENTS;
 
-  const fullSinglePriceCents =
-    cookieTotal * SINGLE_COOKIE_PRICE_CENTS +
-    brownieTotal * SINGLE_BROWNIE_PRICE_CENTS +
-    loafTotal * SINGLE_LOAF_PRICE_CENTS;
+  const fullSinglePriceCents = cookieTotal * SINGLE_COOKIE_PRICE_CENTS;
   const savingsCents = Math.max(0, fullSinglePriceCents - subtotalCents);
 
   const flavorsSummaryEn = normalizedItems
