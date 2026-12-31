@@ -48,7 +48,7 @@ const TEXT = isSpanish
         `Added ${cookieName} to your tasting list!`,
     };
 
-// Mobile navigation menu toggle, auto-hiding sticky header fallback, and holiday banner expiration
+// Mobile navigation menu toggle and auto-hiding sticky header fallback
 (function initChrome() {
   const siteHeader = document.querySelector('.site-header');
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -111,13 +111,6 @@ const TEXT = isSpanish
       },
       { passive: true }
     );
-  }
-
-  // Auto-hide temporary holiday break banners after Jan 19, 2027 at noon PT
-  if (Date.now() >= Date.parse('2027-01-19T20:00:00Z')) {
-    document.querySelectorAll('[data-holiday-until]').forEach((el) => {
-      el.hidden = true;
-    });
   }
 })();
 
